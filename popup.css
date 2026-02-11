@@ -1,0 +1,817 @@
+/* Better Timeline - Native iOS/macOS UI */
+/* Platform-adaptive design using CSS custom properties */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   CSS Variables - iOS Light Mode
+   ============================================ */
+@media (prefers-color-scheme: light) {
+  .platform-ios {
+    /* Backgrounds */
+    --bg-primary: rgb(242, 242, 247);
+    --bg-secondary: rgb(255, 255, 255);
+    --bg-tertiary: rgb(255, 255, 255);
+    --bg-hover: rgba(0, 0, 0, 0.04);
+    --bg-selected: rgba(0, 122, 255, 0.1);
+
+    /* Text */
+    --text-primary: rgb(0, 0, 0);
+    --text-secondary: rgba(60, 60, 67, 0.6);
+    --text-tertiary: rgba(60, 60, 67, 0.3);
+
+    /* Accent */
+    --accent-blue: #007AFF;
+    --accent-blue-hover: #0051D5;
+
+    /* Borders & Separators */
+    --separator: rgba(60, 60, 67, 0.36);
+    --border: rgba(0, 0, 0, 0.1);
+
+    /* Effects */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --blur-bg: blur(20px);
+  }
+}
+
+/* ============================================
+   CSS Variables - iOS Dark Mode
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .platform-ios {
+    /* Backgrounds */
+    --bg-primary: rgb(28, 28, 30);
+    --bg-secondary: rgb(44, 44, 46);
+    --bg-tertiary: rgb(58, 58, 60);
+    --bg-hover: rgba(255, 255, 255, 0.06);
+    --bg-selected: rgba(10, 132, 255, 0.15);
+
+    /* Text */
+    --text-primary: rgb(255, 255, 255);
+    --text-secondary: rgba(235, 235, 245, 0.6);
+    --text-tertiary: rgba(235, 235, 245, 0.3);
+
+    /* Accent */
+    --accent-blue: #0A84FF;
+    --accent-blue-hover: #409CFF;
+
+    /* Borders & Separators */
+    --separator: rgba(84, 84, 88, 0.65);
+    --border: rgba(255, 255, 255, 0.1);
+
+    /* Effects */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --blur-bg: blur(20px);
+  }
+}
+
+/* ============================================
+   CSS Variables - macOS Light Mode
+   ============================================ */
+@media (prefers-color-scheme: light) {
+  .platform-macos {
+    /* Backgrounds */
+    --bg-primary: rgb(255, 255, 255);
+    --bg-secondary: rgb(255, 255, 255);
+    --bg-tertiary: rgb(255, 255, 255);
+    --bg-hover: rgba(0, 0, 0, 0.05);
+    --bg-selected: rgba(0, 122, 255, 0.12);
+
+    /* Text */
+    --text-primary: rgb(0, 0, 0);
+    --text-secondary: rgba(0, 0, 0, 0.5);
+    --text-tertiary: rgba(0, 0, 0, 0.3);
+
+    /* Accent */
+    --accent-blue: #007AFF;
+    --accent-blue-hover: #0051D5;
+
+    /* Borders & Separators */
+    --separator: rgba(0, 0, 0, 0.1);
+    --border: rgba(0, 0, 0, 0.1);
+
+    /* Effects */
+    --shadow-card: none;
+    --blur-bg: none;
+  }
+}
+
+/* ============================================
+   CSS Variables - macOS Dark Mode
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+  .platform-macos {
+    /* Backgrounds */
+    --bg-primary: rgb(30, 30, 30);
+    --bg-secondary: rgb(40, 40, 40);
+    --bg-tertiary: rgb(50, 50, 50);
+    --bg-hover: rgba(255, 255, 255, 0.07);
+    --bg-selected: rgba(10, 132, 255, 0.18);
+
+    /* Text */
+    --text-primary: rgb(255, 255, 255);
+    --text-secondary: rgba(255, 255, 255, 0.5);
+    --text-tertiary: rgba(255, 255, 255, 0.3);
+
+    /* Accent */
+    --accent-blue: #0A84FF;
+    --accent-blue-hover: #409CFF;
+
+    /* Borders & Separators */
+    --separator: rgba(255, 255, 255, 0.1);
+    --border: rgba(255, 255, 255, 0.1);
+
+    /* Effects */
+    --shadow-card: none;
+    --blur-bg: none;
+  }
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', system-ui, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Platform-specific body dimensions */
+body.platform-ios {
+  width: 375px;
+  min-height: 400px;
+  max-height: 600px;
+}
+
+body.platform-macos {
+  width: 400px;
+  min-height: 550px;
+  max-height: 750px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+}
+
+/* ============================================
+   Header Section
+   ============================================ */
+header {
+  background: var(--bg-secondary);
+}
+
+/* iOS header - keep border */
+.platform-ios header {
+  border-bottom: 1px solid var(--separator);
+}
+
+/* macOS header - no border for clean sheet look */
+.platform-macos header {
+  border-bottom: none;
+}
+
+/* iOS header - hide it (modal already shows title) */
+.platform-ios header {
+  display: none;
+}
+
+/* macOS header - left-aligned, compact */
+.platform-macos header {
+  padding: 16px 16px 12px;
+  text-align: left;
+}
+
+h1 {
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.platform-ios h1 {
+  font-size: 20px;
+}
+
+.platform-macos h1 {
+  font-size: 17px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+.platform-ios .subtitle {
+  font-size: 13px;
+}
+
+.platform-macos .subtitle {
+  font-size: 11px;
+}
+
+/* ============================================
+   Main Content Area
+   ============================================ */
+main {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--bg-primary);
+}
+
+.platform-ios main {
+  padding: 16px;
+  max-height: 400px;
+}
+
+.platform-macos main {
+  padding: 8px 0;
+  max-height: 600px;
+}
+
+#timeline-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.platform-ios #timeline-list {
+  gap: 8px;
+}
+
+.platform-macos #timeline-list {
+  gap: 0;
+}
+
+/* Loading State */
+/* ============================================
+   Loading State
+   ============================================ */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.platform-ios .loading {
+  padding: 48px 20px;
+}
+
+.platform-macos .loading {
+  padding: 32px 20px;
+}
+
+.loading p {
+  font-weight: 400;
+}
+
+.platform-ios .loading p {
+  font-size: 17px;
+}
+
+.platform-macos .loading p {
+  font-size: 13px;
+}
+
+.spinner {
+  border: 3px solid var(--separator);
+  border-top-color: var(--accent-blue);
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+.platform-ios .spinner {
+  width: 32px;
+  height: 32px;
+  animation: spin-ios 0.8s linear infinite;
+}
+
+.platform-macos .spinner {
+  width: 24px;
+  height: 24px;
+  border-width: 2px;
+  animation: spin-macos 0.6s linear infinite;
+  margin-bottom: 12px;
+}
+
+@keyframes spin-ios {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spin-macos {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   Timeline List Items
+   ============================================ */
+
+/* Base timeline item */
+.timeline-item {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* iOS - Grouped card style */
+.platform-ios .timeline-item {
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-radius: 13px;
+  box-shadow: var(--shadow-card);
+  min-height: 56px;
+}
+
+.platform-ios .timeline-item:hover {
+  transform: scale(0.98);
+}
+
+.platform-ios .timeline-item.selected {
+  background: var(--bg-selected);
+}
+
+/* Add separator lines between iOS items (not using borders) */
+.platform-ios .timeline-item + .timeline-item {
+  margin-top: 8px;
+}
+
+/* macOS - Clean list style (no borders for minimalist white sheet) */
+.platform-macos .timeline-item {
+  padding: 10px 16px;
+  background: var(--bg-secondary);
+  min-height: 40px;
+}
+
+.platform-macos .timeline-item:hover {
+  background: var(--bg-hover);
+}
+
+.platform-macos .timeline-item.selected {
+  background: var(--bg-selected);
+}
+
+/* ============================================
+   Selection Indicators
+   ============================================ */
+
+/* Hide native radio buttons on iOS, style them on macOS */
+.timeline-item input[type="radio"] {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+/* iOS - Hide radio, show checkmark on selected */
+.platform-ios .timeline-item input[type="radio"] {
+  display: none;
+}
+
+/* macOS - Use native radio button (system default) */
+.platform-macos .timeline-item input[type="radio"] {
+  appearance: auto;
+  -webkit-appearance: radio;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* iOS checkmark (appears on right side when selected) */
+.platform-ios .timeline-item::after {
+  content: '';
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  opacity: 0;
+  transition: opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.platform-ios .timeline-item.selected::after {
+  content: '✓';
+  color: var(--accent-blue);
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeline-item label {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  cursor: pointer;
+  gap: 12px;
+}
+
+/* iOS labels don't need margin (no radio button) */
+.platform-ios .timeline-item label {
+  margin-left: 0;
+}
+
+/* macOS labels have margin for radio button */
+.platform-macos .timeline-item label {
+  margin-left: 0;
+}
+
+/* ============================================
+   Timeline Number Badge
+   ============================================ */
+.timeline-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-blue-hover) 100%);
+  border-radius: 50%;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.platform-ios .timeline-number {
+  display: none;
+}
+
+.platform-macos .timeline-number {
+  display: none;
+}
+
+.timeline-name {
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.platform-ios .timeline-name {
+  font-size: 17px;
+}
+
+.platform-macos .timeline-name {
+  font-size: 13px;
+}
+
+/* Error State */
+/* ============================================
+   Error State
+   ============================================ */
+.error-message {
+  text-align: center;
+  color: #f4212e;
+  line-height: 1.6;
+}
+
+.platform-ios .error-message {
+  padding: 24px 20px;
+  font-size: 15px;
+}
+
+.platform-macos .error-message {
+  padding: 20px 16px;
+  font-size: 13px;
+}
+
+.error-message p {
+  margin-bottom: 8px;
+}
+
+.error-message .emoji {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.platform-ios .error-message .emoji {
+  font-size: 40px;
+}
+
+.platform-macos .error-message .emoji {
+  font-size: 32px;
+}
+
+.error-instructions {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  text-align: left;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.platform-ios .error-instructions {
+  border-radius: 13px;
+  font-size: 13px;
+}
+
+.platform-macos .error-instructions {
+  border-radius: 8px;
+  font-size: 11px;
+}
+
+.error-instructions strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.error-instructions ol {
+  margin-left: 20px;
+  margin-top: 8px;
+}
+
+.error-instructions li {
+  margin-bottom: 6px;
+}
+
+.error-instructions a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.error-instructions a:hover {
+  text-decoration: underline;
+}
+
+/* Status Message */
+/* ============================================
+   Status Messages
+   ============================================ */
+.status-message {
+  font-weight: 500;
+  text-align: center;
+  border: 1px solid;
+}
+
+.platform-ios .status-message {
+  padding: 16px;
+  margin-top: 12px;
+  border-radius: 13px;
+  font-size: 15px;
+  animation: slideInIOS 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.platform-macos .status-message {
+  padding: 10px 12px;
+  margin-top: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  animation: fadeInMacOS 0.2s ease-out;
+}
+
+.status-message.hidden {
+  display: none;
+}
+
+.status-message.success {
+  background: rgba(0, 186, 124, 0.15);
+  color: #00ba7c;
+  border-color: rgba(0, 186, 124, 0.3);
+}
+
+.status-message.error {
+  background: rgba(244, 33, 46, 0.15);
+  color: #f4212e;
+  border-color: rgba(244, 33, 46, 0.3);
+}
+
+/* iOS slide-up animation */
+@keyframes slideInIOS {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* macOS fade-in animation */
+@keyframes fadeInMacOS {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Footer */
+/* ============================================
+   Footer Section
+   ============================================ */
+footer {
+  border-top: 1px solid var(--separator);
+  background: var(--bg-secondary);
+}
+
+.platform-ios footer {
+  padding: 16px;
+  backdrop-filter: var(--blur-bg);
+  -webkit-backdrop-filter: var(--blur-bg);
+}
+
+.platform-macos footer {
+  padding: 12px;
+}
+
+button {
+  width: 100%;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.platform-ios button {
+  padding: 14px 20px;
+  border-radius: 13px;
+  font-size: 17px;
+  font-weight: 600;
+  min-height: 50px;
+}
+
+.platform-macos button {
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 28px;
+}
+
+button:hover {
+  background: var(--bg-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.platform-macos button:hover {
+  background: linear-gradient(180deg, var(--bg-tertiary) 0%, var(--bg-hover) 100%);
+}
+
+.footer-info {
+  text-align: center;
+}
+
+.platform-ios .footer-info {
+  margin-top: 12px;
+}
+
+.platform-macos .footer-info {
+  margin-top: 8px;
+}
+
+.link-twitter {
+  color: var(--accent-blue);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.platform-ios .link-twitter {
+  font-size: 13px;
+}
+
+.platform-macos .link-twitter {
+  font-size: 11px;
+}
+
+.link-twitter:hover {
+  color: var(--accent-blue-hover);
+  text-decoration: underline;
+}
+
+/* Scrollbar Styling */
+/* ============================================
+   Scrollbar Styling
+   ============================================ */
+
+/* iOS - thin, hidden scrollbar */
+.platform-ios main::-webkit-scrollbar {
+  width: 3px;
+}
+
+.platform-ios main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.platform-ios main::-webkit-scrollbar-thumb {
+  background: var(--separator);
+  border-radius: 2px;
+}
+
+/* macOS - visible, subtle scrollbar */
+.platform-macos main::-webkit-scrollbar {
+  width: 8px;
+}
+
+.platform-macos main::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+.platform-macos main::-webkit-scrollbar-thumb {
+  background: var(--separator);
+  border-radius: 4px;
+}
+
+.platform-macos main::-webkit-scrollbar-thumb:hover {
+  background: var(--border);
+}
+
+/* Responsive adjustments */
+@media (max-height: 500px) {
+  main {
+    max-height: 250px;
+  }
+}
+
+/* ============================================
+   Platform-Specific Transitions
+   ============================================ */
+
+/* iOS - Spring/bounce transitions */
+.platform-ios .timeline-item {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.platform-ios .timeline-item.selected::after {
+  transition: opacity 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+              transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.platform-ios button {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.platform-ios .status-message {
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* macOS - Quick, snappy transitions */
+.platform-macos .timeline-item {
+  transition: background 0.15s ease-out;
+}
+
+.platform-macos input[type="radio"] {
+  transition: all 0.2s ease-out;
+}
+
+.platform-macos button {
+  transition: all 0.2s ease-out;
+}
+
+.platform-macos .status-message {
+  transition: opacity 0.2s ease-out;
+}
+
+/* ============================================
+   Accessibility - Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .platform-ios .timeline-item:hover {
+    transform: none;
+  }
+
+  button:active {
+    transform: none;
+  }
+}
+
+/* ============================================
+   Focus Visible for Keyboard Navigation
+   ============================================ */
+*:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+button:focus-visible {
+  outline-offset: 3px;
+}
+
+.timeline-item:focus-visible {
+  outline-offset: -2px;
+}

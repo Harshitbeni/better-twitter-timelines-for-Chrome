@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="56" fill="#1d9bf0"/>
+
+  <!-- Timeline lines (representing a list/timeline) -->
+  <rect x="32" y="40" width="64" height="6" rx="3" fill="#ffffff"/>
+  <rect x="32" y="61" width="64" height="6" rx="3" fill="#ffffff"/>
+  <rect x="32" y="82" width="64" height="6" rx="3" fill="#ffffff"/>
+
+  <!-- Small dots on the left (list bullets) -->
+  <circle cx="24" cy="43" r="4" fill="#ffffff"/>
+  <circle cx="24" cy="64" r="4" fill="#ffffff"/>
+  <circle cx="24" cy="85" r="4" fill="#ffffff"/>
+</svg>

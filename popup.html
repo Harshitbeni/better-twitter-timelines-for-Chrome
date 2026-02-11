@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Better Twitter Timelines</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Better Twitter Timelines</h1>
+      <p class="subtitle">Choose your default timeline</p>
+    </header>
+
+    <main>
+      <!-- Timeline list will be populated by JavaScript -->
+      <div id="timeline-list">
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Loading your pinned timelines...</p>
+        </div>
+      </div>
+
+      <!-- Status messages -->
+      <div id="status-message" class="status-message hidden"></div>
+    </main>
+
+    <footer>
+      <button id="disable-btn" class="btn-secondary">
+        <span id="disable-btn-text">Disable Auto-Switch</span>
+      </button>
+      <div class="footer-info">
+        <a href="https://x.com/home" target="_blank" class="link-twitter">Open Twitter/X</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
